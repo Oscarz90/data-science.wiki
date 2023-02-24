@@ -53,7 +53,7 @@ dogs[cols_to_subset]
 * groupby
 
 ## examples 
-###### agg  
+### agg  
 ```python
 # A custom IQR function
 def iqr(column):
@@ -77,12 +77,17 @@ print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg([iqr,
 iqr            16.583                 0.073         0.565
 median         16.967                 0.743         8.099
 """
-
+```
+### value_counts
+```python
 # 3. Get the proportion of departments of each number and sort
 dept_props_sorted = store_depts['store_depts'].value_counts(sort=True, normalize=True)
 print(dept_props_sorted)
+```
 
-# 4. Calc total weekly sales
+### groupby
+```python
+# 1. Calc total weekly sales
 sales_all = sales["weekly_sales"].sum()
 
 # Subset for type A stores, calc total weekly sales
