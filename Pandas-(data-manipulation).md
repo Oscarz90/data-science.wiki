@@ -51,6 +51,7 @@ dogs[cols_to_subset]
   * normalize
   * sort
 * groupby
+* pivot_table
 
 ## examples 
 ### agg  
@@ -144,3 +145,29 @@ A           3.879  8.992  7.973  8.067                0.664  1.107  0.745  0.735
 B           7.170  9.765  9.279  9.199                0.760  1.108  0.806  0.803
 """
 ```
+
+### pivot_table
+```python
+# Print the mean weekly_sales by department and type; fill missing values with 0s; sum all rows and cols
+print(sales.pivot_table(values="weekly_sales", index="department", columns="type", fill_value=0, margins=True, aggfunc=np.mean))
+
+"""
+type                A           B        All
+    department                                  
+    1           30961.725   44050.627  32052.467
+    2           67600.159  112958.527  71380.023
+    3           17160.003   30580.655  18278.391
+    4           44285.399   51219.654  44863.254
+    5           34821.011   63236.875  37189.000
+    ...               ...         ...        ...
+    96          21367.043    9528.538  20337.608
+    97          28471.267    5828.873  26584.401
+    98          12875.423     217.428  11820.590
+    99            379.124       0.000    379.124
+    All         23674.667   25696.678  23843.950
+    
+    [81 rows x 3 columns]
+"""
+```
+
+# Aggregating DataFrames
