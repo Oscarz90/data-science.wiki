@@ -103,6 +103,10 @@ sales_C = sales[sales["type"] == "C"]["weekly_sales"].sum()
 sales_propn_by_type = [sales_A, sales_B, sales_C] / sales_all
 print(sales_propn_by_type)
 
+"""
+[0.9097747 0.0902253 0.       ]
+"""
+
 # 2. Group by type; calc total weekly sales
 sales_by_type = sales.groupby("type")["weekly_sales"].sum()
 
@@ -110,6 +114,20 @@ sales_by_type = sales.groupby("type")["weekly_sales"].sum()
 sales_propn_by_type = sales_by_type / sum(sales_by_type)
 print(sales_propn_by_type)
 
+"""
+type
+A    0.91
+B    0.09
+Name: weekly_sales, dtype: float64
+"""
+
 # 3. For each store type, aggregate unemployment and fuel_price_usd_per_l: get min, max, mean, and median
 unemp_fuel_stats = sales.groupby('type')[['unemployment', 'fuel_price_usd_per_l']].agg([np.min, np.max, np.mean, np.median])
+
+"""
+            amin   amax   mean median                 amin   amax   mean median
+type                                                                            
+A           3.879  8.992  7.973  8.067                0.664  1.107  0.745  0.735
+B           7.170  9.765  9.279  9.199                0.760  1.108  0.806  0.803
+"""
 ```
