@@ -175,4 +175,4 @@ type                A           B        All
 """
 ```
 
-# Aggregating DataFrames
+# Slicing and Indexing DataFrames
