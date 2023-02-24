@@ -45,6 +45,11 @@ dogs[cols_to_subset]
 | `df['col'].agr(fcn)` | fcn | aggregate using one or more operations over the specified axis |
 | `df['col'].cumsum()` | fcn | return cumulative sum over a DataFrame or Series axis |
 | `df['col'].cummax()` | fcn | return cumulative maximum over a DataFrame or Series axis |
+* drop_duplicates
+  * subset
+* value_counts
+  * normalize
+  * sort
 
 ## examples
 ```python
@@ -52,7 +57,7 @@ dogs[cols_to_subset]
 def iqr(column):
     return column.quantile(0.75) - column.quantile(0.25)
 
-# 1. print IQR of temperature_c, fuel_price_usd_per_l, & unemployment
+# 1. Get IQR of temperature_c, fuel_price_usd_per_l, & unemployment
 print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg(iqr))
 
 """
@@ -62,7 +67,7 @@ unemployment             0.565
 dtype: float64
 """
 
-# 2. print IQR and median of temperature_c, fuel_price_usd_per_l, & unemployment
+# 2. Get IQR and median of temperature_c, fuel_price_usd_per_l, & unemployment
 print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg([iqr, np.median]))
 
 """
@@ -70,5 +75,9 @@ print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg([iqr,
 iqr            16.583                 0.073         0.565
 median         16.967                 0.743         8.099
 """
+
+# 3. Get the proportion of departments of each number and sort
+dept_props_sorted = store_depts['store_depts'].value_counts(sort=True, normalize=True)
+print(dept_props_sorted)
 
 ```
