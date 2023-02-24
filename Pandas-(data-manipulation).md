@@ -81,8 +81,23 @@ median         16.967                 0.743         8.099
 ### value_counts
 ```python
 # 3. Get the proportion of departments of each number and sort
-dept_props_sorted = store_depts['store_depts'].value_counts(sort=True, normalize=True)
+dept_props_sorted = store_depts['department'].value_counts(sort=True, normalize=True)
 print(dept_props_sorted)
+
+"""
+1     0.013
+55    0.013
+72    0.013
+71    0.013
+67    0.013
+      ...  
+37    0.011
+48    0.009
+50    0.006
+39    0.004
+43    0.002
+Name: department, Length: 80, dtype: float64
+"""
 ```
 
 ### groupby
@@ -92,10 +107,8 @@ sales_all = sales["weekly_sales"].sum()
 
 # Subset for type A stores, calc total weekly sales
 sales_A = sales[sales["type"] == "A"]["weekly_sales"].sum()
-
 # Subset for type B stores, calc total weekly sales
 sales_B = sales[sales["type"] == "B"]["weekly_sales"].sum()
-
 # Subset for type C stores, calc total weekly sales
 sales_C = sales[sales["type"] == "C"]["weekly_sales"].sum()
 
