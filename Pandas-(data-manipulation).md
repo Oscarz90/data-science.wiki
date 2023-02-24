@@ -109,4 +109,7 @@ sales_by_type = sales.groupby("type")["weekly_sales"].sum()
 # Get proportion for each type
 sales_propn_by_type = sales_by_type / sum(sales_by_type)
 print(sales_propn_by_type)
+
+# 3. For each store type, aggregate unemployment and fuel_price_usd_per_l: get min, max, mean, and median
+unemp_fuel_stats = sales.groupby('type')[['unemployment', 'fuel_price_usd_per_l']].agg([np.min, np.max, np.mean, np.median])
 ```
