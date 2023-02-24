@@ -15,10 +15,15 @@
 | `df['newcol'] = df['col1'] + df['col2']` | n/a | adding a new column |
 
 ## examples
-~~~python
+
+### sort_values
+```python
 # Sort by many fields and ascending/descending way
 dogs_sorted = dogs.sort_values(['breed', 'color'], ascending=[False, True])
+```
 
+### subsetting (isin, multiple columns, by filters)
+```python
 # Subsetting rows by many filters
 is_lab = dogs['breed'] == "Labrador"
 is_brown = dogs['color'] == "Brown"
@@ -32,7 +37,7 @@ dogs[dogs['height'] > 50]
 # Subsetting columns by multiple columns
 cols_to_subset = ['breed', 'height_cm']
 dogs[cols_to_subset]
-~~~
+```
 
 # Aggregating DataFrames
 
