@@ -45,13 +45,15 @@ dogs[cols_to_subset]
 | `df['col'].agr(fcn)` | fcn | aggregate using one or more operations over the specified axis |
 | `df['col'].cumsum()` | fcn | return cumulative sum over a DataFrame or Series axis |
 | `df['col'].cummax()` | fcn | return cumulative maximum over a DataFrame or Series axis |
-* drop_duplicates
+* drop_duplicates 
   * subset
 * value_counts
   * normalize
   * sort
+* groupby
 
-## examples
+## examples 
+###### agg  
 ```python
 # A custom IQR function
 def iqr(column):
@@ -79,5 +81,21 @@ median         16.967                 0.743         8.099
 # 3. Get the proportion of departments of each number and sort
 dept_props_sorted = store_depts['store_depts'].value_counts(sort=True, normalize=True)
 print(dept_props_sorted)
+
+# 4. Calc total weekly sales
+sales_all = sales["weekly_sales"].sum()
+
+# Subset for type A stores, calc total weekly sales
+sales_A = sales[sales["type"] == "A"]["weekly_sales"].sum()
+
+# Subset for type B stores, calc total weekly sales
+sales_B = sales[sales["type"] == "B"]["weekly_sales"].sum()
+
+# Subset for type C stores, calc total weekly sales
+sales_C = sales[sales["type"] == "C"]["weekly_sales"].sum()
+
+# Get proportion for each type
+sales_propn_by_type = [sales_A, sales_B, sales_C] / sales_all
+print(sales_propn_by_type)
 
 ```
