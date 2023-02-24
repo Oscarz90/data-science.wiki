@@ -3,7 +3,7 @@
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
 | `df.head()` | fcn | return first rows from DataFrame |
-| `df.info() | fcn | return DataFrame's info |
+| `df.info()` | fcn | return DataFrame's info |
 | `df.shape` | attr | return a tuple representing the dimensionality of the DataFrame |
 | `df.describe()` | fcn | generate descriptive statistics |
 | `df.values` | attr | return a Numpy representation of the DataFrame |
