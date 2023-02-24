@@ -42,3 +42,32 @@ dogs[cols_to_subset]
 | `df['col'].median()` | fcn | return the median of the values over the requested axis |
 | `df['col'].max()` | fcn | return the maximum of the values over the requested axis |
 | `df['col'].min()` | fcn | return the minimum of the values over the requested axis |
+| `df['col'].agr(fcn)` | fcn | aggregate using one or more operations over the specified axis |
+| `df['col'].cumsum(fcn)` | fcn | return cumulative sum over a DataFrame or Series axis |
+| `df['col'].cummax(fcn)` | fcn | return cumulative maximum over a DataFrame or Series axis |
+
+## examples
+```python
+# A custom IQR function
+def iqr(column):
+    return column.quantile(0.75) - column.quantile(0.25)
+
+# print IQR of temperature_c, fuel_price_usd_per_l, & unemployment
+print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg(iqr))
+
+""" output
+temperature_c           16.583
+fuel_price_usd_per_l     0.073
+unemployment             0.565
+dtype: float64
+"""
+# print IQR and median of temperature_c, fuel_price_usd_per_l, & unemployment
+print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg([iqr, np.median]))
+
+"""
+        temperature_c  fuel_price_usd_per_l  unemployment
+iqr            16.583                 0.073         0.565
+median         16.967                 0.743         8.099
+"""
+
+```
