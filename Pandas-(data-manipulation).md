@@ -52,16 +52,17 @@ dogs[cols_to_subset]
 def iqr(column):
     return column.quantile(0.75) - column.quantile(0.25)
 
-# print IQR of temperature_c, fuel_price_usd_per_l, & unemployment
+# 1. print IQR of temperature_c, fuel_price_usd_per_l, & unemployment
 print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg(iqr))
 
-""" output
+"""
 temperature_c           16.583
 fuel_price_usd_per_l     0.073
 unemployment             0.565
 dtype: float64
 """
-# print IQR and median of temperature_c, fuel_price_usd_per_l, & unemployment
+
+# 2. print IQR and median of temperature_c, fuel_price_usd_per_l, & unemployment
 print(sales[["temperature_c", "fuel_price_usd_per_l", "unemployment"]].agg([iqr, np.median]))
 
 """
