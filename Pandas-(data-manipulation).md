@@ -43,8 +43,8 @@ dogs[cols_to_subset]
 | `df['col'].max()` | fcn | return the maximum of the values over the requested axis |
 | `df['col'].min()` | fcn | return the minimum of the values over the requested axis |
 | `df['col'].agr(fcn)` | fcn | aggregate using one or more operations over the specified axis |
-| `df['col'].cumsum(fcn)` | fcn | return cumulative sum over a DataFrame or Series axis |
-| `df['col'].cummax(fcn)` | fcn | return cumulative maximum over a DataFrame or Series axis |
+| `df['col'].cumsum()` | fcn | return cumulative sum over a DataFrame or Series axis |
+| `df['col'].cummax()` | fcn | return cumulative maximum over a DataFrame or Series axis |
 
 ## examples
 ```python
