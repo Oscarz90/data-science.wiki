@@ -184,8 +184,10 @@ type                A           B        All
 | `df.reset_index()` | fcn | reset the index of the DataFrame, and use the default one instead. |
 | `df.sort_index()` | fcn | returns a new DataFrame sorted by label |
 | `df.loc['index_name']` <br> `df.loc['idx':'idxn'] #slicing DF` <br> `df.loc[('idx','2ndIdx'):('idx','2ndIdx')] #slicing DF` | fcn | access a group of rows and columns by label(s) or a boolean array |
+| `df.iloc[n:m,x:y]` | fcn | integer-location based indexing for selection by position |
+| `dataframe["column"].dt.month` | fcn | you can access the components of a date |
 
-tidy data?
+[Tidy Data](https://cran.r-project.org/web/packages/tidyr/vignettes/tidy-data.html)
 
 ## examples
 
@@ -258,4 +260,74 @@ print(temperatures_srt.loc[:,'date': 'avg_temp_c'])
 
 # Subset in both directions at once
 print(temperatures_srt.loc[('India', 'Hyderabad'):('Iraq','Baghdad'),'date':'avg_temp_c'])
+
+5. Slicing DF by number indexes
+# Get 23rd row, 2nd column (index 22, 1)
+print(temperatures.iloc[22,1])
+
+# Use slicing to get the first 5 rows
+print(temperatures.iloc[:5])
+
+# Use slicing to get columns 3 to 4
+print(temperatures.iloc[:,2:5])
+
+# Use slicing in both directions at once
+print(temperatures.iloc[:5,2:4])
+
+6. Using pivot tables
+# Add a year column to temperatures
+temperatures['year'] = temperatures['date'].dt.year
+
+# Pivot avg_temp_c by country and city vs year
+temp_by_country_city_vs_year = temperatures.pivot_table(values='avg_temp_c', index=['country', 'city'], columns='year')
+
+"""
+year                              2000    2001    2002    2003    2004
+country       city                                                    
+Afghanistan   Kabul             15.823  15.848  15.715  15.133  16.128
+Angola        Luanda            24.410  24.427  24.791  24.867  24.216
+Australia     Melbourne         14.320  14.180  14.076  13.986  13.742
+"""
+
+# Subset for Egypt to India
+temp_by_country_city_vs_year.loc['Egypt':'India']
+
+# Subset for Egypt, Cairo to India, Delhi
+temp_by_country_city_vs_year.loc[('Egypt', 'Cairo'):('India', 'Delhi')]
+
+# Subset for Egypt, Cairo to India, Delhi, and 2005 to 2010
+temp_by_country_city_vs_year.loc[('Egypt', 'Cairo'):('India', 'Delhi'), '2005':'2010']
+
+# Get the worldwide mean temp by year
+mean_temp_by_year = temp_by_country_city_vs_year.mean()
+
+"""
+year
+2000    19.506
+2001    19.679
+2002    19.856
+2003    19.630
+2004    19.672
+"""
+
+# Filter for the year that had the highest mean temp
+print(mean_temp_by_year[mean_temp_by_year == mean_temp_by_year.max()])
+
+"""
+year
+2013    20.312
+dtype: float64
+"""
+
+# Get the mean temp by city
+mean_temp_by_city = temp_by_country_city_vs_year.mean(axis="columns")
+
+# Filter for the city that had the lowest mean temp
+print(mean_temp_by_city[mean_temp_by_city == mean_temp_by_city.min()])
+
+"""
+country  city  
+China    Harbin    4.877
+dtype: float64
+"""
 ```
