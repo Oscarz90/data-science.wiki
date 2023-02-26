@@ -176,3 +176,18 @@ type                A           B        All
 ```
 
 # Slicing and Indexing DataFrames
+
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| `df.set_index('col_name')` <br/> `df.set_index(['col, col2'])`| fcn | set the DataFrame index using existing columns. |
+| `df.reset_index()` | fcn | reset the index of the DataFrame, and use the default one instead. |
+| `df.loc['index_name']` | fcn | reset the index of the DataFrame, and use the default one instead. |
+
+## examples
+
+### groupby
+```python
+#Filtering by one index
+dogs.set_index('breed')
+dogs.loc['breed']
+```
