@@ -182,7 +182,8 @@ type                A           B        All
 | :--- | :---: | :--- |
 | `df.set_index('col_name')` <br/> `df.set_index(['col, col2'])`| fcn | set the DataFrame index using existing columns. |
 | `df.reset_index()` | fcn | reset the index of the DataFrame, and use the default one instead. |
-| `df.loc['index_name']` | fcn | reset the index of the DataFrame, and use the default one instead. |
+| `df.sort_index()` | fcn | returns a new DataFrame sorted by label |
+| `df.loc['index_name']` <br> `df.loc['idx':'idxn'] #slicing DF` <br> `df.loc[('idx','2ndIdx'):('idx','2ndIdx')] #slicing DF` | fcn | access a group of rows and columns by label(s) or a boolean array |
 
 tidy data?
 
@@ -219,4 +220,42 @@ print(temperatures_ind.loc[rows_to_keep])
              Lahore         2013-08-01      31.511
              Lahore         2013-09-01         NaN
 """
+
+3. Sorting by index
+# Sort temperatures_ind by index values
+print(temperatures_ind.sort_index())
+
+# Sort temperatures_ind by index values at the city level
+print(temperatures_ind.sort_index(level='city'))
+
+# Sort temperatures_ind by country then descending city
+print(temperatures_ind.sort_index(level=['country', 'city'], ascending=[True, False]))
+
+"""
+                           date  avg_temp_c
+    country     city                         
+    Afghanistan Kabul  2000-01-01       3.326
+                Kabul  2000-02-01       3.454
+                Kabul  2000-03-01       9.612
+                Kabul  2000-04-01      17.925
+                Kabul  2000-05-01      24.658
+    ...                       ...         ...
+    Zimbabwe    Harare 2013-05-01      18.298
+                Harare 2013-06-01      17.020
+                Harare 2013-07-01      16.299
+                Harare 2013-08-01      19.232
+                Harare 2013-09-01         NaN
+    
+    [16500 rows x 2 columns]
+"""
+
+4. Slicing DF by labels(indexes) and columns
+# Subset rows from India, Hyderabad to Iraq, Baghdad
+print(temperatures_srt.loc[('India', 'Hyderabad'):('Iraq', 'Baghdad')])
+
+# Subset columns from date to avg_temp_c
+print(temperatures_srt.loc[:,'date': 'avg_temp_c'])
+
+# Subset in both directions at once
+print(temperatures_srt.loc[('India', 'Hyderabad'):('Iraq','Baghdad'),'date':'avg_temp_c'])
 ```
