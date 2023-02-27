@@ -12,3 +12,5 @@ The mode is the most common number in a data set
 The median is the middle value when a data set is **ordered** from least to greatest
 
 ### Percentile
+
+### Interquartile range (IQR)
