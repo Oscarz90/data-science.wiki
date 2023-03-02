@@ -336,6 +336,7 @@ dtype: float64
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
 | `df.plot(kind='bar')` | fcn | make plots of Series or DataFrame, by default, matplotlib is used |
+| `df.hist(alpha=0.5, bins=20)` | fcn | make a histogram of the DataFrame’s columns |
 
 ## examples
 
@@ -359,4 +360,22 @@ nb_sold_by_size.plot(kind="bar")
 plt.show()
 ```
 ![Screenshot 2023-03-02 at 0 43 23](https://user-images.githubusercontent.com/2422659/222351304-37abf81b-567d-41dc-9977-1a97ccbacb23.png)
+
+```python
+# Modify bins to 20
+avocados[avocados["type"] == "conventional"]["avg_price"].hist(alpha=0.5, bins=20)
+
+# Modify bins to 20
+avocados[avocados["type"] == "organic"]["avg_price"].hist(alpha=0.5, bins=20)
+
+# Add a legend
+plt.legend(["conventional", "organic"])
+
+# Show the plot
+plt.show()
+```
+
+![Screenshot 2023-03-02 at 0 59 48](https://user-images.githubusercontent.com/2422659/222354438-4a29c628-4602-45e5-a78e-5347deef6e68.png)
+
+
 
