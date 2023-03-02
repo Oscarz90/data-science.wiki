@@ -337,6 +337,9 @@ dtype: float64
 | :--- | :---: | :--- |
 | `df.plot(kind='bar')` | fcn | make plots of Series or DataFrame, by default, matplotlib is used |
 | `df.hist(alpha=0.5, bins=20)` | fcn | make a histogram of the DataFrame’s columns |
+| `df.isna()` | fcn | return a boolean same-sized object indicating if the values are NA |
+| `df.any()` | fcn | return whether any element is True, potentially over an axis |
+| `df.dropna()` | fcn | remove missing values |
 
 ## examples
 
