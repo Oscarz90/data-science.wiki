@@ -361,6 +361,8 @@ plt.show()
 ```
 ![Screenshot 2023-03-02 at 0 43 23](https://user-images.githubusercontent.com/2422659/222351304-37abf81b-567d-41dc-9977-1a97ccbacb23.png)
 
+### hist
+
 ```python
 # Modify bins to 20
 avocados[avocados["type"] == "conventional"]["avg_price"].hist(alpha=0.5, bins=20)
