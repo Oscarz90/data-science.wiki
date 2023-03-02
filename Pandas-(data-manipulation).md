@@ -340,6 +340,7 @@ dtype: float64
 | `df.isna()` | fcn | return a boolean same-sized object indicating if the values are NA |
 | `df.any()` | fcn | return whether any element is True, potentially over an axis |
 | `df.dropna()` | fcn | remove missing values |
+| `df.fillna(0)` | fcn | fill NA/NaN values using the specified method |
 
 ## examples
 
