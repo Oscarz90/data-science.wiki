@@ -331,3 +331,32 @@ China    Harbin    4.877
 dtype: float64
 """
 ```
+
+# Creating and Visualizing DataFrames
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| `df.plot(kind='bar')` | fcn | make plots of Series or DataFrame, by default, matplotlib is used |
+
+## examples
+
+### plot
+
+```python
+# Import matplotlib.pyplot with alias plt
+import matplotlib.pyplot as plt
+
+# Look at the first few rows of data
+print(avocados.head())
+
+# Get the total number of avocados sold of each size
+nb_sold_by_size = avocados.groupby("size")["nb_sold"].sum()
+print(nb_sold_by_size)
+
+# Create a bar plot of the number of avocados sold by size
+nb_sold_by_size.plot(kind="bar")
+
+# Show the plot
+plt.show()
+```
+![Screenshot 2023-03-02 at 0 43 23](https://user-images.githubusercontent.com/2422659/222351304-37abf81b-567d-41dc-9977-1a97ccbacb23.png)
+
