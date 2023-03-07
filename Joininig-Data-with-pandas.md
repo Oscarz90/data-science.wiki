@@ -2,7 +2,7 @@
 
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
-| `df.merge(data_frame, on='col', suffixes('_a', '_b')` | fcn | merge DataFrame or named Series objects with a database-style join |
+| `df.merge(data_frame, on='col', suffixes('_a', '_b')` <br> `df.merge(data_frame, on='col', how='left')` <br> `df.merge(data_frame, how='right', left_on='id', right_on='movie_id')` <br> `df.merge(data_frame, how='right', suffixes=('_fam', '_com'))`  | fcn | merge DataFrame or named Series objects with a database-style join (type of join) |
 
 ## examples
 
@@ -49,3 +49,9 @@ print(ridership_cal_stations.loc[filter_criteria, 'rides'].sum())
 140005
 """
 ```
+
+# Merging tables with different join types
+
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| `df.merge(data_frame, on='col', how='left')` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
