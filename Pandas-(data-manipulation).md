@@ -348,7 +348,7 @@ dtype: float64
 | `df.dropna()` | fcn | remove missing values |
 | `df.fillna(0)` | fcn | fill NA/NaN values using the specified method |
 | `df.DataFrame([{...}, {...}])` | fcn | create two-dimensional, size-mutable, potentially heterogeneous tabular data. |
-| `df.read_csv('file_path.csv')` | fcn | read a comma-separated values (csv) file into DataFrame |
+| `df.read_csv('file_path.csv')` <br> `df.read_csv('file_path.csv', index_col=['id'])` | fcn | read a comma-separated values (csv) file into DataFrame |
 | `df.to_csv('file_path.csv')` | fcn | write object to a comma-separated values (csv) file |
 
 
