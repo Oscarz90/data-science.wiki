@@ -55,3 +55,55 @@ print(ridership_cal_stations.loc[filter_criteria, 'rides'].sum())
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
 | `df.merge(data_frame, on='col', how='left')` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
+
+# Advanced merging and concatenating
+
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| <br> `df.merge(data_frame, on='col', how='left', indicator=True)` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
+
+## examples
+
+### semi join
+
+```python
+# 1. Merge the non_mus_tck and top_invoices tables on tid
+tracks_invoices = non_mus_tcks.merge(top_invoices, on='tid')
+
+# Use .isin() to subset non_mus_tcks to rows with tid in tracks_invoices
+top_tracks = non_mus_tcks[non_mus_tcks['tid'].isin(tracks_invoices['tid'])]
+
+# Group the top_tracks by gid and count the tid rows
+cnt_by_gid = top_tracks.groupby(['gid'], as_index=False).agg({'tid': sum})
+
+# Merge the genres table to cnt_by_gid on gid and print
+print(cnt_by_gid.merge(genres, on='gid'))
+
+"""
+   gid    tid      name
+0   19  12495  TV Shows
+1   21   6073     Drama
+2   22   3214    Comedy
+"""
+```
+
+### anti join
+
+```python
+# 1. Merge employees and top_cust
+empl_cust = employees.merge(top_cust, on='srid', 
+                                 how='left', indicator=True)
+# Select the srid column where _merge is left_only
+srid_list = empl_cust.loc[empl_cust['_merge'] == 'left_only', 'srid']
+
+# Get employees not working with top customers
+print(employees[employees['srid'].isin(srid_list)])
+
+"""
+srid     lname    fname            title  hire_date                    email
+0     1     Adams   Andrew  General Manager 2002-08-14   andrew@chinookcorp.com
+1     2   Edwards    Nancy    Sales Manager 2002-05-01    nancy@chinookcorp.com
+5     6  Mitchell  Michael       IT Manager 2003-10-17  michael@chinookcorp.com
+"""
+```
+
