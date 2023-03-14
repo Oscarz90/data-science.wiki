@@ -60,7 +60,7 @@ print(ridership_cal_stations.loc[filter_criteria, 'rides'].sum())
 
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
-| <br> `df.merge(data_frame, on='col', how='left', indicator=True)` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
+| `df.merge(data_frame, on='col', how='left', indicator=True)` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
 
 ## examples
 
@@ -111,5 +111,5 @@ srid     lname    fname            title  hire_date                    email
 
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
-| <br> `df.merge(data_frame, on='col', how='left', indicator=True)` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
+| `pd.concat([df, df2, df3])` <br> `pd.concat([df, df2, df3], sort=True)` <br> `pd.concat([df, df2, df3], sort=True, ignore_index=True)` <br> `pd.concat([df, df2, df3], sort=True, ignore_index=True, keys=['label', 'label2', 'label3'])` <br> `pd.concat([df, df2, df3], sort=True, join='inner')` | fcn | Concatenate pandas objects along a particular axis |
 
