@@ -107,3 +107,9 @@ srid     lname    fname            title  hire_date                    email
 """
 ```
 
+# Concatenate two tables vertically
+
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| <br> `df.merge(data_frame, on='col', how='left', indicator=True)` | fcn | merge DataFrame or named Series objects with a database-style join (type of join)|
+
