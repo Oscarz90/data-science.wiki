@@ -393,5 +393,36 @@ plt.show()
 
 ![Screenshot 2023-03-02 at 0 59 48](https://user-images.githubusercontent.com/2422659/222354438-4a29c628-4602-45e5-a78e-5347deef6e68.png)
 
+### scatter
+
+```python
+# Use merge_ordered() to merge inflation, unemployment with inner join
+inflation_unemploy = pd.merge_ordered(inflation, unemployment, on='date', how='inner')
+
+# Print inflation_unemploy 
+print(inflation_unemploy)
+
+"""
+           date      cpi     seriesid                  data_type  unemployment_rate
+    0  2014-01-01  235.288  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                6.7
+    1  2014-06-01  237.231  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                6.1
+    2  2015-01-01  234.718  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                5.6
+    3  2015-06-01  237.684  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                5.3
+    4  2016-01-01  237.833  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                5.0
+    5  2016-06-01  240.167  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                4.9
+    6  2017-01-01  243.780  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                4.7
+    7  2017-06-01  244.182  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                4.3
+    8  2018-01-01  248.884  CUSR0000SA0  SEASONALLY ADJUSTED INDEX                4.1
+    9  2018-06-01  251.134  CUSR0000SA0  SEASONALLY ADJUSTED INDEX
+"""
+
+# Plot a scatter plot of unemployment_rate vs cpi of inflation_unemploy
+inflation_unemploy.plot(kind='scatter', x='unemployment_rate', y='cpi')
+plt.show()
+```
+
+![Screenshot 2023-03-16 at 1 21 56](https://user-images.githubusercontent.com/2422659/225543551-c4987010-7633-4264-b318-55d1e105d4ff.png)
+
+
 
 
