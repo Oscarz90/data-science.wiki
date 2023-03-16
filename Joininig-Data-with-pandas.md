@@ -108,4 +108,35 @@ srid     lname    fname            title  hire_date                    email
 """
 ```
 
+# Merging Ordered and Time-Series Data
+
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| `df.merge(data_frame, on='col', how='left', indicator=True)` <br> `df.merge(data_frame, on='col', validate='one_to_one')` | fcn | merge DataFrame or named Series objects with a database-style join (horizontally)|
+
+## examples
+
+### merge_ordered
+
+```python
+# 1. # Use merge_ordered() to merge gdp and sp500, interpolate missing value
+gdp_sp500 = pd.merge_ordered(gdp, sp500, left_on='year', right_on='date', how='left', fill_method='ffill')
+
+# Print gdp_sp500
+print (gdp_sp500)
+
+"""
+      country code  year        gdp  date  returns
+    0          USA  2010  1.499e+13  2010    12.78
+    1          USA  2011  1.554e+13  2011     0.00
+    2          USA  2012  1.620e+13  2012    13.41
+    3          USA  2012  1.620e+13  2012    13.41
+    4          USA  2013  1.678e+13  2013    29.60
+    5          USA  2014  1.752e+13  2014    11.39
+    6          USA  2015  1.822e+13  2015    -0.73
+    7          USA  2016  1.871e+13  2016     9.54
+    8          USA  2017  1.949e+13  2017    19.42
+    9          USA  2018  2.049e+13  2017    19.42 # this is filled with previous year value
+"""
+```
 
