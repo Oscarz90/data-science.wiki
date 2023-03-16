@@ -112,7 +112,7 @@ srid     lname    fname            title  hire_date                    email
 
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
-| `df.merge(data_frame, on='col', how='left', indicator=True)` <br> `df.merge(data_frame, on='col', validate='one_to_one')` | fcn | merge DataFrame or named Series objects with a database-style join (horizontally)|
+| `pd. merge_ordered(df, df2, on='col', how='left', fill_method='ffill')` | fcn | perform a merge for ordered data with optional filling/interpolation. (horizontally)|
 
 ## examples
 
