@@ -115,6 +115,7 @@ srid     lname    fname            title  hire_date                    email
 | `pd.merge_ordered(df, df2, on='col', how='left', fill_method='ffill')` | fcn | perform a merge for ordered data with optional filling/interpolation. (horizontally)|
 | `pd.merge_asof(df, df2, on='col', suffixes=('_suff', '_suff_2')` | fcn | perform a merge by key distance, this is similar to a left-join except that we match on the nearest key rather than equal keys. (horizontally)|
 | `df.diff()` | fcn | calculates the difference of a DataFrame element compared with another element in the DataFrame (default is element in previous row) |
+| `df.query('field >= 100')` | fcn | query the columns of a DataFrame with a boolean expression |
 
 ## examples
 
@@ -173,6 +174,31 @@ plt.show()
 ```
 
 ![image](https://user-images.githubusercontent.com/2422659/225824583-7bd8cce4-9849-4021-af96-cc7ebaccc330.png)
+
+### query
+
+```python
+# Merge gdp and pop on date and country with fill
+gdp_pop = pd.merge_ordered(gdp, pop, on=['country','date'], fill_method='ffill')
+
+# Add a column named gdp_per_capita to gdp_pop that divides the gdp by pop
+gdp_pop['gdp_per_capita'] = gdp_pop['gdp'] / gdp_pop['pop']
+
+# Pivot data so gdp_per_capita, where index is date and columns is country
+gdp_pivot = gdp_pop.pivot_table('gdp_per_capita', 'date', 'country')
+
+# Select dates equal to or greater than 1991-01-01
+recent_gdp_pop = gdp_pivot.query('date >= "1991-01-01"')
+
+# Plot recent_gdp_pop
+recent_gdp_pop.plot(rot=90)
+plt.show()
+```
+
+![image](https://user-images.githubusercontent.com/2422659/225837715-3f89e0b8-24cd-4db6-b45f-7014064e6928.png)
+
+
+
 
 
 
