@@ -112,7 +112,9 @@ srid     lname    fname            title  hire_date                    email
 
 | name | attr/fcn | description |
 | :--- | :---: | :--- |
-| `pd. merge_ordered(df, df2, on='col', how='left', fill_method='ffill')` | fcn | perform a merge for ordered data with optional filling/interpolation. (horizontally)|
+| `pd.merge_ordered(df, df2, on='col', how='left', fill_method='ffill')` | fcn | perform a merge for ordered data with optional filling/interpolation. (horizontally)|
+| `pd.merge_asof(df, df2, on='col', suffixes=('_suff', '_suff_2')` | fcn | perform a merge by key distance, this is similar to a left-join except that we match on the nearest key rather than equal keys. (horizontally)|
+| `df.diff() | fcn | calculates the difference of a DataFrame element compared with another element in the DataFrame (default is element in previous row) |
 
 ## examples
 
@@ -139,4 +141,39 @@ print (gdp_sp500)
     9          USA  2018  2.049e+13  2017    19.42 # this is filled with previous year value
 """
 ```
+
+### merge_asof
+### diff
+
+```python
+# Use merge_asof() to merge jpm and wells
+jpm_wells = pd.merge_asof(jpm, wells, on='date_time', suffixes=('', '_wells'))
+
+
+# Use merge_asof() to merge jpm_wells and bac
+jpm_wells_bac = pd.merge_asof(jpm_wells, bac, on='date_time', suffixes=('_jpm', '_bac'))
+
+
+# Compute price diff
+price_diffs = jpm_wells_bac.diff()
+print(price_diffs.head())
+
+"""
+        date_time  close_jpm  close_wells  close_bac
+0             NaT        NaN          NaN        NaN
+1 0 days 00:04:47      0.060       -0.003      0.000
+2 0 days 00:04:57     -0.449        0.000      0.000
+3 0 days 00:05:54      0.009       -0.150     -0.174
+4 0 days 00:04:05      0.075        0.014      0.000
+"""
+
+# Plot the price diff of the close of jpm, wells and bac only
+price_diffs.plot(y=['close_jpm', 'close_wells', 'close_bac'])
+plt.show()
+```
+
+![Screenshot 2023-03-16 at 23 50 26](https://user-images.githubusercontent.com/2422659/225823420-130efaa1-f097-453b-8ac3-e260d0c2c78a.png)
+
+
+
 
