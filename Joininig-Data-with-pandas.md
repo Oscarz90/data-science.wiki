@@ -116,6 +116,7 @@ srid     lname    fname            title  hire_date                    email
 | `pd.merge_asof(df, df2, on='col', suffixes=('_suff', '_suff_2')` | fcn | perform a merge by key distance, this is similar to a left-join except that we match on the nearest key rather than equal keys. (horizontally)|
 | `df.diff()` | fcn | calculates the difference of a DataFrame element compared with another element in the DataFrame (default is element in previous row) |
 | `df.query('field >= 100')` | fcn | query the columns of a DataFrame with a boolean expression |
+| `d.mfelt(id_vars=['col','col2'], var_name='year', value_name='annual')` | fcn | unpivot a DataFrame from wide to long format, optionally leaving identifiers set. |
 
 ## examples
 
@@ -196,6 +197,27 @@ plt.show()
 ```
 
 ![image](https://user-images.githubusercontent.com/2422659/225837715-3f89e0b8-24cd-4db6-b45f-7014064e6928.png)
+
+### melt
+
+```python
+# unpivot everything besides the year column
+ur_tall = ur_wide.melt(id_vars=['year'], var_name='month', value_name='unempl_rate')
+
+# Create a date column using the month and year columns of ur_tall
+ur_tall['date'] = pd.to_datetime(ur_tall['year'] + '-' + ur_tall['month'])
+
+# Sort ur_tall by date in ascending order
+ur_sorted = ur_tall.sort_values('date', ascending=True)
+print(ur_sorted.head())
+# Plot the unempl_rate by date
+ur_sorted.plot(x='date', y='unempl_rate')
+plt.show()
+```
+
+![image](https://user-images.githubusercontent.com/2422659/225844381-16fbe05c-1a40-4f3f-8139-575aaccf65f7.png)
+
+
 
 
 
