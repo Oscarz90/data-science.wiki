@@ -104,5 +104,67 @@ print(np.quantile(food_consumption["co2_emission"], [0, 0.1, 0.2, 0.3, 0.4, 0.5,
 """
 ```
 
+#### standard deviation
+#### variance
+
+```python
+# Print variance and sd of co2_emission for each food_category
+print(food_consumption.groupby("food_category")["co2_emission"].agg([np.var, np.std]))
+
+"""
+  var      std
+food_category                    
+beef           88748.408  297.907
+dairy          17671.892  132.936
+eggs              21.372    4.623
+fish             921.637   30.358
+lamb_goat      16475.518  128.357
+nuts              35.640    5.970
+pork            3094.964   55.632
+poultry          245.027   15.653
+rice            2281.376   47.764
+soybeans           0.880    0.938
+wheat             71.024    8.428
+"""
+
+# Import matplotlib.pyplot with alias plt
+import matplotlib.pyplot as plt
+
+# Create histogram of co2_emission for food_category 'beef'
+food_consumption[food_consumption["food_category"]=="beef"]["co2_emission"].hist()
+# Show plot
+plt.show()
+```
+
+![Screenshot 2023-03-20 at 2 09 06](https://user-images.githubusercontent.com/2422659/226281591-3633e2e3-0a2e-47ae-a12e-96fa98efb6a3.png)
+
+#### IQR
+
+```python
+# Calculate total co2_emission per country: emissions_by_country
+emissions_by_country = food_consumption.groupby('country')['co2_emission'].sum()
+
+# Compute the first and third quantiles and IQR of emissions_by_country
+q1 = np.quantile(emissions_by_country, 0.25)
+q3 = np.quantile(emissions_by_country, 0.75)
+iqr = q3 - q1
+
+# Calculate the lower and upper cutoffs for outliers
+lower = q1 - 1.5 * iqr
+upper = q3 + 1.5 * iqr
+
+# Subset emissions_by_country to find outliers
+outliers = emissions_by_country[(emissions_by_country < lower) | (emissions_by_country > upper)]
+print(outliers)
+
+"""
+    country
+    Argentina    2172.4
+    Name: co2_emission, dtype: float64
+"""
+```
+
+
+
 
 
