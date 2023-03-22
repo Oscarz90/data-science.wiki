@@ -1,16 +1,27 @@
 # Summary Statistics
 
-## Measures of center
+## Data Types
 
-### Mean
-The mean is the average of a data set
-* The mean s more sensitive to extreme values (outlier values) than the median (see **Trimmed mean**)
+| Type | Subtype | desc | e.g. |
+| :--: | :---: | :--- | :--- |
+| numeric | **continuous** | Data that can take on any value in an interval |Sensor Temperature Readings|
+| numeric | **discrete** | Data that can take on only integer values | Population |
+| categorical | **binary** | A special case of categorical data with just two categories of values | A medical test has two possible outcomes: positive or negative |
+| categorical | **ordinal** | Categorical data that has an explicit ordering | Describe pain from 1 to 10 |
 
-### Median. 
-The median is the middle value when a data set is ordered from least to greatest
+## Estimates of Location (measures of center)
 
-### Mode
-The mode is the most common number in a data set
+| Type | desc |
+| :---: | :--- |
+| **mean** | The mean is the average of a data set, the mean is more sensitive to extreme values (outlier values) than the median |
+| **trimmed mean** | The average of all values after dropping a fixed number of extreme values |
+| weighted mean | The sum of all values times a weight divided by the sum of the weights, useful when a data set has a weight value |
+| **median** | The median is the middle value when a data set is ordered from least to greatest |
+| Weighted Median | The value such that one-half of the sum of the weights lies above and below the sorted data |
+| **percentile** (quantile) | The value such that P percent of the data lies below |
+| robust | Not sensitive to extreme values e.g. _trimmed mean_, _weighted median_ |
+| outlier | A data value that is very different from most of the data |
+
 
 * skew
   * left-skewed
@@ -40,31 +51,30 @@ Given the skew of this data, what measure of central tendency best summarizes th
 """
 ```
 
-## Measures of spread
+## Estimates of Variability (measures of spread)
 
-### Variance
-Average distance from each data point to the data's **mean**
+| Type | desc |
+| :---: | :--- |
+| deviation | The difference between the observed values and the estimate of location |
+| **variance** | It's a measure of dispersion |
+| **standard deviation** | the dispersion of a dataset relative to its mean |
+| mean absolute deviation | The mean of the absolute values of the deviations from the mean |
+| median absolute deviation from the median | The median of the absolute values of the deviations from the median. |
+| range | The difference between the largest and the smallest value in a data set |
+| order statistics | Metrics based on the data values sorted from smallest to biggest |
+| **percentile** (quantile) | The value such that P percent of the values take on this value or less and (100–P) percent take on this value or more |
+| interquartile range | The difference between the 75th percentile and the 25th percentile |
 
-### Standard deviation
+> Variance: It's a measure of dispersion. That means it's meant to capture how close the data is to the mean. The variance helps determine the data's spread size when compared to the mean value. As the variance gets bigger, more variation in data values occurs, and there may be a larger gap between one data value and another. If the data values are all close together, the variance will be smaller.
 
-* Standard deviation squares distances, penalizing longer distances more than shorter ones
-* SD is more common than MAD
+> Standard deviation: it's a statistic that measures the dispersion of a dataset relative to its mean and is calculated as the square root of the variance.
 
-### Mean absolute deviation
+> More robust metrics include mean absolute deviation, median absolute deviation from the median, and percentiles (quantiles).
 
-* Mean absolute deviation penalizes each distance equally
-* SD is more common than MAD
+[Variance and Standard Deviation](https://www.disfrutalasmatematicas.com/datos/desviacion-estandar.html)
+[What sense does variance have as a concept?](https://www.questionpro.com/blog/es/varianza/#:~:text=Ejemplo%20de%20varianza&text=Las%20diferencias%20entre%20cada%20rendimiento,total%20del%206%2C5%25.)
+[Standard Deviaton vs Variance](https://www.investopedia.com/terms/s/standarddeviation.asp)
 
-
-### Quantiles 
-
-* 0.5 quantile = median
-
-### Quartile
-
-### Interquartile range (IQR)
-boxplot, 25th and 75th percentile
-* good to find outlier values
 
 ### Percentiles
 
