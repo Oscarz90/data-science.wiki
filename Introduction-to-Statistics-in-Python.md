@@ -18,7 +18,7 @@
 | weighted mean | The sum of all values times a weight divided by the sum of the weights, useful when a data set has a weight value |
 | **median** | The median is the middle value when a data set is ordered from least to greatest |
 | Weighted Median | The value such that one-half of the sum of the weights lies above and below the sorted data |
-| **percentile** (quantile) | The value such that P percent of the data lies below |
+| **percentile (data/100) <br> quartile (data/4)** <br> quantile (n quantiles for a data set) | The value such that P percent of the data lies below |
 | robust | Not sensitive to extreme values e.g. _trimmed mean_, _weighted median_ |
 | outlier | A data value that is very different from most of the data |
 
@@ -62,7 +62,7 @@ Given the skew of this data, what measure of central tendency best summarizes th
 | median absolute deviation from the median | The median of the absolute values of the deviations from the median. |
 | range | The difference between the largest and the smallest value in a data set |
 | order statistics | Metrics based on the data values sorted from smallest to biggest |
-| **percentile** (quantile) | The value such that P percent of the values take on this value or less and (100–P) percent take on this value or more |
+| **percentile (data/100) <br> quartile (data/4)** <br> quantile (n quantiles for a data set) | The value such that P percent of the data lies below |
 | interquartile range | The difference between the 75th percentile and the 25th percentile |
 
 > Variance: It's a measure of dispersion. That means it's meant to capture how close the data is to the mean. The variance helps determine the data's spread size when compared to the mean value. As the variance gets bigger, more variation in data values occurs, and there may be a larger gap between one data value and another. If the data values are all close together, the variance will be smaller.
