@@ -174,6 +174,12 @@ print(outliers)
 """
 ```
 
+# Random Numbers and Probability
+
+| name | attr/fcn | description |
+| :--- | :---: | :--- |
+| `df.sample()` <br> `df.sample(5, replace = True)`| fcn | return a random sample of items from an axis of object. |
+
 
 
 
